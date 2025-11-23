@@ -1,0 +1,96 @@
+# Training Configuration
+# Configuration for training the super-resolution model
+
+training:
+  # Data paths
+  train_hr_dir: 'data/train_val_split/train/HR'
+  val_hr_dir: 'data/train_val_split/val/HR'
+  
+  # Data loading
+  batch_size: 16
+  num_workers: 4
+  patch_size: 96
+  scale_factor: 2
+  
+  # Training parameters
+  num_epochs: 100
+  save_interval: 10      # Save checkpoint every N epochs
+  val_interval: 5        # Validate every N epochs
+  log_interval: 100      # Log every N iterations
+  save_best: true        # Save best model based on validation PSNR
+  
+  # Optimizer - Generator
+  generator:
+    lr: 0.0001
+    betas: [0.9, 0.999]
+    weight_decay: 0.0001
+  
+  # Optimizer - Discriminator
+  discriminator:
+    lr: 0.0001
+    betas: [0.9, 0.999]
+    weight_decay: 0.0001
+  
+  # Learning rate scheduler
+  scheduler:
+    type: 'step'          # 'step', 'cosine', 'plateau', 'none'
+    step_size: 30        # For step scheduler
+    gamma: 0.5           # For step scheduler
+    milestones: [30, 60, 90]  # For MultiStepLR
+    T_max: 100           # For cosine scheduler
+    patience: 10         # For plateau scheduler
+    factor: 0.5         # For plateau scheduler
+  
+  # Checkpoint
+  checkpoint_dir: 'checkpoints'
+  resume_from: null      # Path to checkpoint to resume from
+  max_checkpoints: 5     # Maximum number of checkpoints to keep
+  
+  # Device
+  device: 'cuda'         # 'cuda' or 'cpu'
+  mixed_precision: false  # Use mixed precision training (AMP)
+  
+  # Regularization
+  gradient_clipping:
+    enabled: true         # Enable gradient clipping
+    max_norm: 1.0        # Maximum gradient norm
+    clip_generator: true # Clip generator gradients
+    clip_discriminator: true  # Clip discriminator gradients
+  
+  # Debugging
+  debug:
+    check_losses: true   # Check for NaN/Inf in losses
+    check_gradients: false  # Check gradient norms (slower)
+    gradient_check_interval: 100  # Check gradients every N iterations
+  
+  # Weights & Biases
+  wandb:
+    enabled: true
+    project: 'super-resolution'
+    name: 'srgan-training'
+    tags: ['srgan', 'super-resolution']
+    log_images: true
+    log_images_interval: 500  # Log images every N iterations
+  
+  # Validation
+  val_save_images: true
+  val_save_dir: 'validation_output'
+  val_num_samples: 5     # Number of sample images to save
+
+# Model configuration presets
+model:
+  preset: 'medium'       # 'light', 'medium', 'heavy'
+
+# Loss configuration presets
+loss:
+  preset: 'medium'       # 'light', 'medium', 'heavy'
+
+# Degradation configuration
+degradation:
+  preset: 'medium'       # 'light', 'medium', 'heavy'
+
+# Augmentation configuration
+augmentation:
+  preset: 'medium'       # 'light', 'medium', 'heavy'
+  use_augmentation: true
+

@@ -1,0 +1,96 @@
+# Data Augmentation Configuration
+# Configuration for geometric and color augmentations used in super-resolution training
+
+# Geometric Augmentations
+rotation:
+  enabled: true
+  probability: 0.5  # Probability of applying rotation
+  angle_range: [-15.0, 15.0]  # Rotation angle range in degrees
+
+flip:
+  horizontal_probability: 0.5  # Probability of horizontal flip
+  vertical_probability: 0.0    # Probability of vertical flip (usually 0 for natural images)
+
+# Color Augmentations
+brightness:
+  enabled: true
+  probability: 0.5
+  range: [0.8, 1.2]  # Brightness multiplier range
+
+contrast:
+  enabled: true
+  probability: 0.5
+  range: [0.8, 1.2]  # Contrast multiplier range
+
+saturation:
+  enabled: true
+  probability: 0.5
+  range: [0.8, 1.2]  # Saturation multiplier range
+
+hue:
+  enabled: true
+  probability: 0.3
+  range: [-0.1, 0.1]  # Hue shift range (-0.5 to 0.5)
+
+# Combined Color Jitter
+color_jitter:
+  enabled: true
+  probability: 0.5  # Probability of applying combined color jitter
+  strength: 0.2     # Strength of color jitter (0.0 to 1.0)
+
+# Preset configurations
+presets:
+  # Light augmentation - minimal changes
+  light:
+    rotation:
+      probability: 0.3
+      angle_range: [-5.0, 5.0]
+    brightness:
+      probability: 0.3
+      range: [0.9, 1.1]
+    contrast:
+      probability: 0.3
+      range: [0.9, 1.1]
+    saturation:
+      probability: 0.3
+      range: [0.9, 1.1]
+    color_jitter:
+      probability: 0.3
+      strength: 0.1
+  
+  # Medium augmentation - moderate changes (default)
+  medium:
+    rotation:
+      probability: 0.5
+      angle_range: [-15.0, 15.0]
+    brightness:
+      probability: 0.5
+      range: [0.8, 1.2]
+    contrast:
+      probability: 0.5
+      range: [0.8, 1.2]
+    saturation:
+      probability: 0.5
+      range: [0.8, 1.2]
+    color_jitter:
+      probability: 0.5
+      strength: 0.2
+  
+  # Heavy augmentation - strong changes
+  heavy:
+    rotation:
+      probability: 0.8
+      angle_range: [-30.0, 30.0]
+    brightness:
+      probability: 0.8
+      range: [0.6, 1.4]
+    contrast:
+      probability: 0.8
+      range: [0.6, 1.4]
+    saturation:
+      probability: 0.8
+      range: [0.6, 1.4]
+    color_jitter:
+      probability: 0.8
+      strength: 0.4
+

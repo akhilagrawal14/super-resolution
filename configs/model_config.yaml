@@ -1,0 +1,59 @@
+# Model Architecture Configuration
+# Configuration for Generator and Discriminator networks
+
+# Generator Configuration
+generator:
+  n_feats: 64              # Number of feature maps
+  n_residual_blocks: 16    # Number of residual blocks
+  kernel_size: 3           # Convolution kernel size
+  upsampling_type: 'pixelshuffle'  # 'pixelshuffle', 'transpose', 'interpolation'
+  scale_factor: 2          # Upscaling factor
+  norm_type: 'batch'       # 'batch', 'instance', 'none'
+  activation: 'prelu'      # 'prelu', 'relu', 'leakyrelu'
+  use_attention: false    # Optional attention mechanism
+  input_channels: 3        # RGB input
+  output_channels: 3       # RGB output
+
+# Discriminator Configuration
+discriminator:
+  n_blocks: 8              # Number of discriminator blocks
+  n_feats_start: 64        # Starting number of feature maps
+  kernel_size: 3           # Convolution kernel size
+  use_spectral_norm: true  # Spectral normalization for stability
+  patch_size: null         # Patch-based discriminator (null for global)
+  input_channels: 3        # RGB input
+
+# Model Settings
+model:
+  init_type: 'xavier'      # Weight initialization: 'xavier', 'kaiming', 'normal'
+  init_gain: 0.02          # Gain for weight initialization
+
+# Preset configurations
+presets:
+  # Light model - fewer parameters, faster
+  light:
+    generator:
+      n_feats: 32
+      n_residual_blocks: 8
+    discriminator:
+      n_blocks: 6
+      n_feats_start: 32
+  
+  # Medium model - balanced (default)
+  medium:
+    generator:
+      n_feats: 64
+      n_residual_blocks: 16
+    discriminator:
+      n_blocks: 8
+      n_feats_start: 64
+  
+  # Heavy model - more parameters, better quality
+  heavy:
+    generator:
+      n_feats: 128
+      n_residual_blocks: 23
+    discriminator:
+      n_blocks: 10
+      n_feats_start: 128
+

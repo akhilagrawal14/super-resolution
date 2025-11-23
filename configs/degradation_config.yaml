@@ -1,0 +1,82 @@
+# Image Degradation Configuration
+# Configuration for realistic image degradation pipeline used in super-resolution training
+
+# Degradation order (applied sequentially)
+degradation_order:
+  - blur
+  - downsample
+  - noise
+  - jpeg
+
+# Blur configuration
+blur:
+  enabled: true
+  probability: 0.8  # Probability of applying blur (0.0 to 1.0)
+  types:
+    - gaussian
+    - motion
+  kernel_size_range: [3, 7]  # Blur kernel size (must be odd numbers)
+  sigma_range: [0.5, 2.0]    # Gaussian blur sigma range
+
+# Downsampling configuration
+downsampling:
+  methods:
+    - bicubic
+    - bilinear
+    - lanczos
+    - nearest
+  random_selection: true  # Randomly select method, or use first method
+
+# Noise configuration
+noise:
+  enabled: true
+  probability: 0.5  # Probability of adding noise
+  types:
+    - gaussian
+    - poisson
+  intensity_range: [0.01, 0.05]  # Noise intensity as fraction of pixel range
+
+# JPEG compression configuration
+jpeg:
+  enabled: true
+  probability: 0.7  # Probability of applying JPEG compression
+  quality_range: [60, 90]  # JPEG quality (lower = more artifacts, 1-100)
+
+# Preset configurations
+presets:
+  # Light degradation - minimal quality loss
+  light:
+    blur:
+      probability: 0.3
+      kernel_size_range: [3, 5]
+    noise:
+      probability: 0.2
+      intensity_range: [0.005, 0.02]
+    jpeg:
+      probability: 0.3
+      quality_range: [80, 95]
+  
+  # Medium degradation - moderate quality loss (default)
+  medium:
+    blur:
+      probability: 0.8
+      kernel_size_range: [3, 7]
+    noise:
+      probability: 0.5
+      intensity_range: [0.01, 0.05]
+    jpeg:
+      probability: 0.7
+      quality_range: [60, 90]
+  
+  # Heavy degradation - strong quality loss
+  heavy:
+    blur:
+      probability: 1.0
+      kernel_size_range: [5, 11]
+    noise:
+      probability: 0.8
+      intensity_range: [0.02, 0.08]
+    jpeg:
+      probability: 0.9
+      quality_range: [40, 70]
+

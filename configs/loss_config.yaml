@@ -1,0 +1,52 @@
+# Loss Function Configuration
+# Configuration for training losses
+
+losses:
+  # Perceptual Loss (Content Loss using VGG features)
+  perceptual:
+    enabled: true
+    vgg_type: 'vgg19'        # 'vgg16' or 'vgg19'
+    layer_name: 'conv4_3'     # Layer to extract features from
+    loss_type: 'l1'          # 'l1' or 'l2'
+    weight: 1.0              # Weight for perceptual loss
+    normalize_features: true  # Normalize features before comparison
+  
+  # Adversarial Loss (GAN loss)
+  adversarial:
+    enabled: true
+    loss_type: 'bce'         # 'bce', 'mse', 'hinge'
+    weight: 0.001            # Weight for adversarial loss (lambda)
+    label_smoothing: 0.0      # Label smoothing factor (0.0 to 1.0)
+    target_real: 1.0          # Target value for real images
+    target_fake: 0.0          # Target value for fake images
+  
+  # Pixel Loss (Optional - L1 or L2 pixel-wise loss)
+  pixel:
+    enabled: false            # Set to true to enable pixel loss
+    loss_type: 'l1'          # 'l1' or 'l2'
+    weight: 0.0              # Weight for pixel loss
+  
+  # Total Variation Loss (Optional - for smoothness)
+  tv:
+    enabled: false            # Set to true to enable TV loss
+    weight: 0.0              # Weight for TV loss
+
+# Preset configurations
+presets:
+  # Light - minimal adversarial loss
+  light:
+    adversarial:
+      weight: 0.0001
+  
+  # Medium - balanced (default)
+  medium:
+    perceptual:
+      weight: 1.0
+    adversarial:
+      weight: 0.001
+  
+  # Heavy - strong adversarial loss
+  heavy:
+    adversarial:
+      weight: 0.01
+
